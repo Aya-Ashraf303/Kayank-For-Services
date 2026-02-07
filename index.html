@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="shortcut icon" href="./Photos/1/3.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+Arabic:wght@400;500;700;900&family=Almarai:wght@300;400;700;800&family=Cairo:wght@200;300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#002b5b",
+                        "accent": "#22C55E",
+                        "accent-soft": "#DCFCE7",
+                        "accent-dark": "#7ae57a",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0a111a",
+                        "brand-blue": "#0A2540",
+                        "accent-blue": "#2563eb"
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "Noto Sans Arabic", "sans-serif"],
+                        "display": ["Noto Kufi Arabic", "Almarai", "Cairo", "sans-serif"],
+                        "cairo": ["Cairo", "sans-serif"],
+                        "body": ["IBM Plex Sans Arabic", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "3xl": "2.5rem",
+                        "4xl": "3.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+            }
+            h1, h2, h3, h4 {
+                font-family: 'Noto Kufi Arabic', 'Almarai', 'Cairo', sans-serif;
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Navigation Styles */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: #e7c814d0;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.nav-active::after {
+            width: 100%;
+        }
+        
+        /* Card Styles */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(0, 43, 91, 0.2);
+        }
+        
+        .card-border-top {
+            border-top: 6px solid #e7c814d0;
+        }
+        
+        /* Gradient Backgrounds */
+        .hero-gradient {
+            background: radial-gradient(circle at 10% 20%, rgba(0, 43, 91, 0.05) 0%, rgba(248, 250, 252, 1) 90%);
+        }
+        
+        .cta-gradient {
+            background: linear-gradient(135deg, #002b5b 0%, #004a99 100%);
+        }
+        
+        .premium-gradient {
+            background: linear-gradient(135deg, #FFD700 0%, #FFD700 100%);
+        }
+        
+        /* Button Effects */
+        .glow-button {
+            box-shadow: 0 0 20px #FFD700;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 35px #FFD700;
+        }
+        
+        /* Miscellaneous */
+        .nav-blur {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+    <title>خدماتنا</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-white transition-colors duration-300">
+    <!-- Header -->
+    <!-- <header class="sticky top-0 z-50 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-6 lg:px-12 py-4 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md">
+        <div class="flex w-[80%] items-center gap-4">
+            <div class="w-[5%] aspect-square rounded-3xl overflow-hidden relative">
+                                <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                src="./Photos/1/3.png"/>
+                                <div class="absolute inset-0 img-card-gradient"></div>
+                                </div>
+            <h2 class="text-xl font-extrabold tracking-tight text-[#e7c814d0]">كيانك للخدمات</h2>
+        </div>
+        <div class="flex items-center gap-8 lg:gap-12">
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8">
+                <a class="nav-link nav-active text-sm font-bold text-primary" href="#services">خدماتنا</a>
+                <a class="nav-link text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary" href="#contact">اتصل بنا</a>
+                
+                
+            </nav>
+            
+        </div>
+    </header> -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-4 sm:px-6 lg:px-12 py-3 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md">
+    <!-- Logo Section -->
+    <div class="flex items-center gap-3 sm:gap-4 w-full sm:w-[80%]">
+        <div class="w-10 sm:w-12 md:w-14 aspect-square rounded-3xl overflow-hidden relative">
+            <img alt="Companies" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                 src="./Photos/1/3.png"/>
+            <div class="absolute inset-0 img-card-gradient"></div>
+        </div>
+        <h2 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-[#e7c814d0]">كيانك للخدمات</h2>
+    </div>
+
+    <!-- Navigation -->
+    <div class="flex items-center gap-4 sm:gap-8">
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-4 lg:gap-8">
+            <a class="nav-link nav-active text-sm sm:text-base font-bold text-primary" href="#services">خدماتنا</a>
+            <a class="nav-link text-sm sm:text-base font-semibold text-slate-600 dark:text-slate-300 hover:text-primary" href="#contact">اتصل بنا</a>
+        </nav>
+
+        <!-- Mobile Hamburger -->
+        <div class="md:hidden">
+            <button id="mobile-menu-btn" class="text-slate-700 dark:text-slate-200 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-background-dark border-b border-slate-100 dark:border-slate-800">
+    <nav class="flex flex-col gap-2 px-4 py-2">
+        <a class="text-sm font-bold text-primary" href="#services">خدماتنا</a>
+        <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary" href="#contact">اتصل بنا</a>
+    </nav>
+</div>
+
+<script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+    });
+</script>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Services Overview Section -->
+        <section id="services" class="py-16">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h1 class="text-slate-800 dark:text-white tracking-tight text-4xl font-bold leading-tight pb-3">خدماتنا</h1>
+                    <div class="w-20 h-1.5 bg-[#e7c814d0] mx-auto rounded-full"></div>
+                    <p class="mt-6 text-slate-500 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+                        نقدم باقة متكاملة من الخدمات المنزلية والمهنية بأعلى معايير الجودة لضمان راحة عملائنا
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Tawreed Employee Card -->
+                    <div class="service-card group bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-transparent hover:border-[#e7c814d0]/30 flex flex-col items-center text-center">
+                             <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                     src="./Photos/1/توريد عمال.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                        <h3 class="text-xl font-bold mb-3 mt-6  group-hover:text-primary transition-colors">توريد عمالة</h3>
+                        <p class="text-slate-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                            نوفر عمالة مدربة ومهنية لمختلف القطاعات بأعلى المعايير المهنية لتلبية احتياجاتكم.
+                        </p>
+                        <a class="mt-auto text-primary font-bold text-sm flex items-center gap-1 hover:text-[#e7c814d0] transition-colors" href="#tawreed">
+                            <span>اقرأ المزيد</span>
+                            <span class="material-symbols-outlined text-sm rotate-180">arrow_forward</span>
+                        </a>
+                    </div>
+
+                    <!-- Cleaning Card -->
+                    <div class="service-card group bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-transparent hover:border-[#e7c814d0]/30 flex flex-col items-center text-center">
+                             <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                     src="./Photos/1/نظافة.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                        <h3 class="text-xl font-bold mb-3 mt-6 group-hover:text-primary transition-colors">نظافة</h3>
+                        <p class="text-slate-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                            خدمات تنظيف شاملة ومتخصصة للمنازل والشركات باستخدام أحدث الأدوات والمعدات.
+                        </p>
+                        <a class="mt-auto text-primary font-bold text-sm flex items-center gap-1 hover:text-[#e7c814d0] transition-colors" href="#cleaning">
+                            <span>اقرأ المزيد</span>
+                            <span class="material-symbols-outlined text-sm rotate-180">arrow_forward</span>
+                        </a>
+                    </div>
+
+                    <!-- Sanitization Card -->
+                    <div class="service-card group bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-transparent hover:border-[#e7c814d0]/30 flex flex-col items-center text-center">
+                            <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                     src="./Photos/1/التعقيم وإبادة الحشرات.png"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                        <h3 class="text-xl font-bold mb-3 mt-6 group-hover:text-primary transition-colors">التعقيم وإبادة الحشرات</h3>
+                        <p class="text-slate-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                            حلول تعقيم متكاملة ومكافحة شاملة للحشرات لضمان بيئة آمنة وصحية لعائلتكم.
+                        </p>
+                        <a class="mt-auto text-primary font-bold text-sm flex items-center gap-1 hover:text-[#e7c814d0] transition-colors" href="#sanitization">
+                            <span>اقرأ المزيد</span>
+                            <span class="material-symbols-outlined text-sm rotate-180">arrow_forward</span>
+                        </a>
+                    </div>
+
+                    <!-- Home Care Card -->
+                    <div class="service-card group bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-transparent hover:border-[#e7c814d0]/30 flex flex-col items-center text-center">
+                             <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                     src="./Photos/1/رعاية منزلية.png"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                        <h3 class="text-xl font-bold mb-3 mt-6 group-hover:text-primary transition-colors">رعاية منزلية</h3>
+                        <p class="text-slate-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                            عناية فائقة وخدمات رعاية منزلية متخصصة لكبار السن والأطفال لراحتكم التامة.
+                        </p>
+                        <a class="mt-auto text-primary font-bold text-sm flex items-center gap-1 hover:text-[#e7c814d0] transition-colors" href="#home-care">
+                            <span>اقرأ المزيد</span>
+                            <span class="material-symbols-outlined text-sm rotate-180">arrow_forward</span>
+                        </a>
+                    </div>
+
+                       <div class="service-card group bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-transparent hover:border-[#e7c814d0]/30 flex flex-col items-center text-center">
+                             <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                     src="./Photos/1/IMG_7449.JPG.jpeg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                        <h3 class="text-xl font-bold mb-3 mt-6  group-hover:text-primary transition-colors">تنظيف وتعقيم المساجد بالمجان</h3>
+                        <p class="text-slate-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                     نقدم خدمة تنظيف وتعقيم المساجد 
+                     مجانًا باستخدام أحدث المعدات والمواد المعقمة.
+                        </p>
+                       
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Services Sections -->
+        
+        <!-- Tawreed Employee Detailed Section -->
+        <section id="tawreed" class="hero-gradient relative pt-16 pb-24 overflow-hidden hidden">
+            <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#002b5b 1px, transparent 1px); background-size: 30px 30px;"></div>
+            <div class="max-w-[1200px] mx-auto px-6 relative z-10">
+                <div class="mb-10">
+                    <a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all duration-300" href="#services">
+                        <span class="material-symbols-outlined text-sm rotate-180">arrow_forward</span>
+                        <span>العودة للخدمات</span>
+                    </a>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="relative">
+                        <div class="w-40 h-40 bg-white dark:bg-slate-800 shadow-2xl rounded-[2.5rem] flex items-center justify-center relative z-20 overflow-hidden border-4 border-white">
+                            <!-- <span class="material-symbols-outlined text-7xl text-accent">engineering</span> -->
+                                                           <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                     src="./Photos/1/توريد عمال.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-[#e7c814d0]/20 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <span class="inline-block bg-[#e7c814d0]/10 text-[#e7c814d0] font-bold text-xs px-4 py-1.5 rounded-full mb-4 uppercase tracking-wider">خدمات احترافية</span>
+                        <h1 class="text-primary text-4xl md:text-4xl font-black mb-6 leading-tight">توريد عمالة</h1>
+                        <p class="text-slate-500 dark:text-slate-400 text-lg md:text-xl max-w-xl leading-relaxed font-medium">
+                            نوفر كوادر بشرية مؤهلة ومدربة بأعلى معايير الجودة لدعم نمو أعمالكم في مختلف القطاعات والمجالات.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Sectors Section - Modified to fit properly -->
+                <section class="mt-16 mb-24 relative z-20">
+                    <div class="flex items-center gap-4 mb-10">
+                        <div class="w-3 h-10 bg-[#e7c814d0] rounded-full shadow-lg shadow-accent/20"></div>
+                        <h2 class="text-primary text-3xl font-extrabold">القطاعات التي نخدمها</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="glass-card group p-8 rounded-3xl shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center gap-5">
+                            <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="./Photos/1/شركات.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                            <h3 class="text-primary text-xl font-bold">الشركات المؤسسية</h3>
+                            <p class="text-slate-400 text-sm">حلول عمالة متكاملة للمكاتب والمقار الإدارية</p>
+                        </div>
+                        <div class="glass-card group p-8 rounded-3xl shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center gap-5">
+                            <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/مولات.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                            <h3 class="text-primary text-xl font-bold">المولات التجارية</h3>
+                            <p class="text-slate-400 text-sm">خدمات لوجستية وتنظيمية للمراكز الكبرى</p>
+                        </div>
+                        <div class="glass-card group p-8 rounded-3xl shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center gap-5">
+                               <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/فلل.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                            <h3 class="text-primary text-xl font-bold">المنازل والفلل</h3>
+                            <p class="text-slate-400 text-sm">عمالة منزلية مدربة على أعلى مستويات الأمان</p>
+                        </div>
+                        <div class="glass-card group p-8 rounded-3xl shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center gap-5">
+                               <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/محلات تجارية.png"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                            <h3 class="text-primary text-xl font-bold">المحلات التجارية</h3>
+                            <p class="text-slate-400 text-sm">توفير كوادر مبيعات وضيافة متميزة</p>
+                        </div>
+                        <div class="glass-card group p-8 rounded-3xl shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center gap-5">
+                              <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/مخازن ومستودعات.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                            <h3 class="text-primary text-xl font-bold">المخازن والمستودعات</h3>
+                            <p class="text-slate-400 text-sm">عمالة متخصصة في الشحن والتفريغ والتنظيم</p>
+                        </div>
+                        <div class="glass-card group p-8 rounded-3xl shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center gap-5">
+                               <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/مصانع وورش.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                    
+                            <h3 class="text-primary text-xl font-bold">المصانع والورش</h3>
+                            <p class="text-slate-400 text-sm">فنيين وعمال خطوط إنتاج ذوي خبرة</p>
+                        </div>
+                        <div class="glass-card group p-8 rounded-3xl shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center gap-5">
+                               <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/مقاولات.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                            <h3 class="text-primary text-xl font-bold">المقاولات والإنشاءات</h3>
+                            <p class="text-slate-400 text-sm">فرق عمل متكاملة للمشاريع الإنشائية</p>
+                        </div>
+                    </div>
+                </section>
+                
+               
+            </div>
+        </section>
+
+        <!-- Cleaning Services Section -->
+        <section id="cleaning" class="py-12 hidden">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="mb-8">
+                    <a class="inline-flex items-center gap-2 text-primary hover:text-accent font-bold transition-colors" href="#services">
+                        <span class="material-symbols-outlined rotate-180">arrow_right_alt</span>
+                        <span>العودة إلى الخدمات</span>
+                    </a>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-8 mb-16 bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
+                        <div class="w-40 h-40 bg-white dark:bg-slate-800 shadow-2xl rounded-[2.5rem] flex items-center justify-center relative z-20 overflow-hidden border-4 border-white">
+                            <!-- <span class="material-symbols-outlined text-7xl text-accent">engineering</span> -->
+                                                           <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                     src="./Photos/1/نظافة.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+
+                        </div>
+                    <div>
+                        <h1 class="text-4xl font-bold text-primary dark:text-white mb-4">نظافة</h1>
+                        <p class="text-slate-500 dark:text-gray-400 text-lg leading-relaxed max-w-3xl">
+                            نقدم حلول نظافة احترافية وشاملة تلبي احتياجات كافة المنشآت والقطاعات، باستخدام أحدث التقنيات وبإشراف فريق عمل مدرب لضمان أعلى مستويات الجودة والتعقيم.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="group bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:border-[#e7c814d0] flex items-start gap-4">
+             <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/فلل.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+
+            <div>
+            <h3 class="text-md font-bold text-primary dark:text-white mb-2">منازل و فلل</h3>
+            <p class="text-sm text-[#617589] dark:text-gray-400 mb-4">تنظيف دوري وعميق لكافة زوايا المنزل بأمان تام.</p>
+
+            </div>
+            </div>
+            <div class="group bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:border-[#e7c814d0] flex items-start gap-4">
+                <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/مولات.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+            <div>
+            <h3 class="text-md font-bold text-primary dark:text-white mb-2">مولات ومحلات تجارية</h3>
+            <p class="text-sm text-[#617589] dark:text-gray-400 mb-4">خدمات نظافة تجارية تبرز مظهر واجهتكم وعرضكم.</p>
+
+            </div>
+            </div>
+            <div class="group bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:border-[#e7c814d0] flex items-start gap-4">
+                <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/شركات.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+            <div>
+            <h3 class="text-md font-bold text-primary dark:text-white mb-2">شركات ومكاتب ادارية</h3>
+            <p class="text-sm text-[#617589] dark:text-gray-400 mb-4">بيئة عمل نظيفة ومحفزة لموظفيكم وعملائكم.</p>
+
+            </div>
+            </div>
+            <div class="group bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:border-[#e7c814d0] flex items-start gap-4">
+               <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/المنشئات الصناعية.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+            <div>
+            <h3 class="text-sm font-bold text-primary dark:text-white mb-2">المنشئات الصناعية</h3>
+            <p class="text-sm text-[#617589] dark:text-gray-400 mb-4">نظافة متخصصة للمصانع والمستودعات الثقيلة.</p>
+
+            </div>
+            </div>
+            <div class="group bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:border-[#e7c814d0] flex items-start gap-4">
+             <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/المستشفيات والمراكز والعيادات.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+            <div>
+            <h3 class="text-sm font-bold text-primary dark:text-white mb-2">المستشفيات والمراكز والعيادات</h3>
+            <p class="text-sm text-[#617589] dark:text-gray-400 mb-4">أعلى معايير التعقيم الطبي والبيئي المتخصص.</p>
+
+            </div>
+            </div>
+            <div class="group bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:border-[#e7c814d0] flex items-start gap-4">
+               <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/المدارس والمعاهد والجامعات.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+            <div>
+            <h3 class="text-sm font-bold text-primary dark:text-white mb-2">المدارس والمعاهد والجامعات</h3>
+            <p class="text-sm text-[#617589] dark:text-gray-400 mb-4">توفير بيئة تعليمية صحية وآمنة للطلاب.</p>
+
+            </div>
+            </div>
+            <div class="group bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:border-[#e7c814d0] flex items-start gap-4">
+              <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/الفنادق.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+            <div>
+            <h3 class="text-md font-bold text-primary dark:text-white mb-2">الفنادق</h3>
+            <p class="text-sm text-[#617589] dark:text-gray-400 mb-4">نظافة فندقية راقية تليق بضيوفكم وسمعتكم.</p>
+
+            </div>
+            </div>
+            <div class="group bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:border-[#e7c814d0] flex items-start gap-4">
+               <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/حمامات السباحه.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+            <div>
+            <h3 class="text-sm font-bold text-primary dark:text-white mb-2">خزانات المياه وحمامات السباحه</h3>
+            <p class="text-sm text-[#617589] dark:text-gray-400 mb-4">تعقيم وتطهير شامل لضمان سلامة المياه.</p>
+
+            </div>
+            </div>
+            <div class="group bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:border-[#e7c814d0] flex items-start gap-4">
+                <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/بعد التشطيب.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+            <div>
+            <h3 class="text-sm font-bold text-primary dark:text-white mb-2">نظافة بعد التشطيب والحوادث</h3>
+            <p class="text-sm text-[#617589] dark:text-gray-400 mb-4">إزالة آثار البناء والحرائق بدقة واحترافية.</p>
+
+            </div>
+            </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Sanitization Services Section -->
+        <section id="sanitization" class="py-16 hidden">
+           
+            <div class="max-w-[1200px] mx-auto px-6">
+                 <div class="mb-8">
+                    <a class="inline-flex items-center gap-2 text-primary hover:text-accent font-bold transition-colors" href="#services">
+                        <span class="material-symbols-outlined rotate-180">arrow_right_alt</span>
+                        <span>العودة إلى الخدمات</span>
+                    </a>
+                </div>
+                <div class="text-center mb-20">
+                    <h1 class="text-primary dark:text-white text-3xl font-extrabold leading-tight mb-6">التعقيم وإبادة الحشرات</h1>
+                    <div class="w-32 h-2 bg-[#e7c814d0] mx-auto rounded-full mb-8"></div>
+                    <p class="text-slate-500 dark:text-slate-400 text-md max-w-3xl mx-auto leading-relaxed font-light">
+                        نقدم حلولاً متكاملة تعتمد على أحدث التقنيات العالمية والمعايير الصحية لضمان بيئة نظيفة خالية من الملوثات والآفات في منشآتكم ومنازلكم.
+                    </p>
+                </div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="group bg-white dark:bg-slate-900/50 p-8 lg:p-10 rounded-3xl card-shadow border border-slate-50 dark:border-slate-800 transition-all duration-500 flex flex-col items-center text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="w-24 h-24 bg-primary/5 text-primary rounded-3xl flex items-center justify-center mb-8 group-hover:rotate-6 transition-all duration-500">
+            <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M3 21h18M3 7h18M5 21V7m14 14V7m-7 14v-4m0-4V7m-4 10h8m-8-4h8M9 7h6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-primary">منشآت ومحلات تجارية</h3>
+        <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed mb-8 h-auto">
+            خدمات مخصصة لقطاع الأعمال تشمل الفنادق، المطاعم، والمكاتب الإدارية. نلتزم بأقصى معايير السلامة المهنية لضمان استمرارية أعمالكم دون انقطاع.
+        </p>
+        <div class="w-full space-y-4 mb-8">
+            <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl group-hover:bg-[#e7c814d0]/10 transition-colors">
+                <div class="bg-primary text-white rounded-full p-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg>
+                </div>
+                <span class="font-semibold text-slate-700 dark:text-slate-300 text-sm">تعقيم دوري شامل للمساحات المفتوحة</span>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl group-hover:bg-[#e7c814d0]/10 transition-colors">
+                <div class="bg-primary text-white rounded-full p-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg>
+                </div>
+                <span class="font-semibold text-slate-700 dark:text-slate-300 text-sm">نظام مكافحة متقدم للمنشآت الغذائية</span>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl group-hover:bg-[#e7c814d0]/10 transition-colors">
+                <div class="bg-primary text-white rounded-full p-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg>
+                </div>
+                <span class="font-semibold text-slate-700 dark:text-slate-300 text-sm">شهادات تعقيم معتمدة للجهات الرقابية</span>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="group bg-white dark:bg-slate-900/50 p-8 lg:p-10 rounded-3xl card-shadow border border-slate-50 dark:border-slate-800 transition-all duration-500 flex flex-col items-center text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-[#e7c814d0] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="w-24 h-24 bg-[#e7c814d0]/10 text-primary rounded-3xl flex items-center justify-center mb-8 group-hover:-rotate-6 transition-all duration-500">
+            <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-primary">منازل وفلل</h3>
+        <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed mb-8 h-auto">
+            نوفر لأسرتكم بيئة آمنة وصحية عبر خدمات إبادة الحشرات والتعقيم المنزلي باستخدام مواد صديقة للبيئة وغير ضارة تماماً بالأطفال أو الحيوانات الأليفة.
+        </p>
+        <div class="w-full space-y-4 mb-8">
+            <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl group-hover:bg-[#e7c814d0]/10 transition-colors">
+                <div class="bg-[#e7c814d0] text-primary rounded-full p-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg>
+                </div>
+                <span class="font-semibold text-slate-700 dark:text-slate-300 text-sm">إبادة الصراصير والنمل الأبيض بضمان</span>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl group-hover:bg-[#e7c814d0]/10 transition-colors">
+                <div class="bg-[#e7c814d0] text-primary rounded-full p-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg>
+                </div>
+                <span class="font-semibold text-slate-700 dark:text-slate-300 text-sm">تعقيم الغرف والمجالس ضد الميكروبات</span>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl group-hover:bg-[#e7c814d0]/10 transition-colors">
+                <div class="bg-[#e7c814d0] text-primary rounded-full p-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg>
+                </div>
+                <span class="font-semibold text-slate-700 dark:text-slate-300 text-sm">برامج وقاية سنوية للعقارات السكنية</span>
+            </div>
+        </div>
+        
+    </div>
+</div>
+            </div>
+        </section>
+
+        <!-- Home Care Services Section -->
+        <section id="home-care" class="relative overflow-hidden py-24 hidden">
+            <div class="max-w-[1400px] mx-auto px-8">
+                <div class="mb-20">
+                   <a class="inline-flex items-center gap-2 text-primary hover:text-accent font-bold transition-colors" href="#services">
+                        <span class="material-symbols-outlined rotate-180">arrow_right_alt</span>
+                        <span>العودة إلى الخدمات</span>
+                    </a>
+                </div>
+                 <div class="flex flex-col md:flex-row items-center gap-8 mb-16 bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
+                        <div class="w-40 h-40 bg-white dark:bg-slate-800 shadow-2xl rounded-[2.5rem] flex items-center justify-center relative z-20 overflow-hidden border-4 border-white">
+                        <div class="w-full aspect-square rounded-3xl overflow-hidden relative">
+                    <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                     src="./Photos/1/رعاية منزلية.png"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+                    </div>
+                        </div>
+                    <div class="max-w-4xl">
+                        
+                        <h1 class="text-primary text-3xl lg:text-4xl font-black leading-[1.1] mb-10">
+                            رعاية منزلية <br/>
+                        </h1>
+                        <p class="text-slate-600 text-xl leading-relaxed max-w-3xl font-light">
+                            نضع بين أيديكم خبراتنا الطويلة في تقديم الرعاية المنزلية المتميزة، حيث نجمع بين العناية الطبية الفائقة والراحة النفسية في خصوصية منزلكم.
+                        </p>
+                    </div>
+                </div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Card 1 -->
+    <div class="group relative glass-card card-border-top p-8 rounded-3xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:bg-white/90">
+             <div class="w-full aspect-square rounded-3xl overflow-hidden relative ">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/رعاية كبار السن.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+        <h3 class="text-2xl font-bold mb-4 mt-6 mt-6 text-primary font-cairo">رعاية كبار السن</h3>
+        <p class="text-slate-500 text-sm leading-relaxed mb-6 font-light">
+            نعتني بأدق التفاصيل الصحية واليومية لآبائنا، مع توفير دعم معنوي واجتماعي كامل لتعزيز جودة الحياة.
+        </p>
+        <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-6">
+            <span class="text-xs font-black text-slate-300 uppercase tracking-[0.2em]">SERVICE 01</span>
+           
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="group relative glass-card card-border-top p-8 rounded-3xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:bg-white/90">
+        <div class="w-full aspect-square rounded-3xl overflow-hidden relative ">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/العناية بالحدائق.png"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+        <h3 class="text-2xl font-bold mb-4 mt-6 text-primary font-cairo">العناية بالحدائق</h3>
+        <p class="text-slate-500 text-sm leading-relaxed mb-6 font-light">
+            تصميم وصيانة حدائق منزلية ساحرة، لتكون ملاذاً هادئاً يعكس ذوقكم الرفيع في كل زاوية.
+        </p>
+        <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-6">
+            <span class="text-xs font-black text-slate-300 uppercase tracking-[0.2em]">SERVICE 02</span>
+           
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="group relative glass-card card-border-top p-8 rounded-3xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:bg-white/90">
+        <div class="w-full aspect-square rounded-3xl overflow-hidden relative ">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/رعاية الأطفال.png"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+        <h3 class="text-2xl font-bold mb-4 mt-6 text-primary font-cairo">رعاية الأطفال</h3>
+        <p class="text-slate-500 text-sm leading-relaxed mb-6 font-light">
+            مربيات متخصصات يقدمن رعاية شاملة وبيئة تعليمية محفزة تضمن نمو طفلكم في أمان وسعادة.
+        </p>
+        <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-6">
+            <span class="text-xs font-black text-slate-300 uppercase tracking-[0.2em]">SERVICE 03</span>
+           
+        </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="group relative glass-card card-border-top p-8 rounded-3xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:bg-white/90">
+        <div class="w-full aspect-square rounded-3xl overflow-hidden relative ">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/مساعدة منزلية.jpg"/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+        <h3 class="text-2xl font-bold mb-4 mt-6 text-primary font-cairo">المساعدة المنزلية</h3>
+        <p class="text-slate-500 text-sm leading-relaxed mb-6 font-light">
+            إدارة منزلية احترافية تتيح لكم التركيز على ما يهم حقاً، بينما نهتم نحن بكافة تفاصيل المنزل.
+        </p>
+        <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-6">
+            <span class="text-xs font-black text-slate-300 uppercase tracking-[0.2em]">SERVICE 04</span>
+           
+        </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="group relative glass-card card-border-top p-8 rounded-3xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:bg-white/90">
+        <div class="w-full aspect-square rounded-3xl overflow-hidden relative ">
+                    <img alt="Malls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    src="./Photos/1/سائق-خاص.jpg "/>
+                    <div class="absolute inset-0 img-card-gradient"></div>
+             </div>
+        <h3 class="text-2xl font-bold mb-4 mt-6 text-primary font-cairo">سائق خاص</h3>
+        <p class="text-slate-500 text-sm leading-relaxed mb-6 font-light">
+            تنقل آمن ومريح مع سائقين مدربين على أعلى معايير البروتوكول، يضمنون وصولكم في موعدكم.
+        </p>
+        <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-6">
+            <span class="text-xs font-black text-slate-300 uppercase tracking-[0.2em]">SERVICE 05</span>
+            
+        </div>
+    </div>
+
+    
+</div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-white dark:bg-[#102210]">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="text-center mb-20 space-y-6">
+<h2 class="text-primary font-bold tracking-[0.2em] text-sm">اتصل بنا</h2>
+<h1 class="text-5xl md:text-6xl font-black leading-tight">
+                        نحن دائماً <span class="text-transparent bg-clip-text bg-gradient-to-l from-primary to-yellow-400">بالقرب منك</span>
+</h1>
+<p class="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
+                        فريقنا المتخصص جاهز للرد على استفساراتكم وتقديم الدعم الفني اللازم لنجاح أعمالكم. تواصلوا معنا عبر القنوات المفضلة لديكم.
+                    </p>
+</div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Right Side: Contact Numbers -->
+                    <div class="flex flex-col gap-6">
+                        <h3 class="text-slate-800 dark:text-white text-2xl font-bold leading-tight flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">call</span>
+                            أرقام التواصل المباشر
+                        </h3>
+                        <div class="grid grid-cols-1 gap-4">
+                            <!-- Vodafone Card -->
+                           
+                            <!-- Etisalat Card -->
+                            <div class="flex items-center justify-between p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-lg transition-shadow">
+                                <div class="flex items-center gap-4">
+                                <div class="w-[20%] aspect-square rounded-3xl overflow-hidden relative">
+                                <img alt="Companies" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                src="./Photos/1/Orange_Egypt-Logo.wine.png"/>
+                                <div class="absolute inset-0 img-card-gradient"></div>
+                                </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-slate-800 dark:text-white">اورانج</h4>
+                                        <p class="text-xl font-semibold tracking-wider text-slate-500 dark:text-gray-400" >122 1212380 (20)+ </p>
+                                    </div>
+                                </div>
+                                <a  href="tel:+201221212380" target="_blank">
+                                    <button class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white px-4 py-2 
+                                rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all" >
+                                    اتصال
+                                </button>
+                                </a>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Left Side: Social Media & Email -->
+                    <div class="flex flex-col gap-8">
+                        <!-- Email Action Panel -->
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-slate-800 dark:text-white text-2xl font-bold leading-tight flex items-center gap-2">
+                                <span class="material-symbols-outlined text-accent-blue">mail</span>
+                                المراسلة البريدية
+                            </h3>
+                            <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                                <div class="flex flex-col gap-1">
+                                    <p class="text-slate-800 dark:text-white text-base font-bold">البريد الإلكتروني للشركة</p>
+                                    <p class="text-accent-blue font-semibold text-lg">Kayank.org@gmail.com</p>
+                                </div>
+                                <a href="mailto:Kayank.org@gmail.com">
+                                    <button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-6 bg-[#e7c814d0] text-white text-sm font-bold shadow-sm hover:scale-105 transition-transform">
+                                    إرسال إيميل
+                                </button>
+                                </a>
+                                
+                            </div>
+                        </div>
+                        <a target=""></a>
+                        <!-- Social Media Links -->
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-slate-800 dark:text-white text-2xl font-bold leading-tight flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">share</span>
+                                تابعنا على منصاتنا
+                            </h3>
+                            <div class="grid grid-cols-4 gap-4">
+                                <!-- Facebook -->
+                                <a class="flex flex-col items-center justify-center gap-3 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all group" 
+                                 href="https://wa.me/send?phone=1553235520&text=ممكن تفاصيل اكتر عن خدماتكم ؟"target="_blank">
+                                    <div class="text-green-500 transform group-hover:scale-110 transition-transform"  >
+                                <svg xmlns="http://www.w3.org/2000/svg"class="w-8 h-8" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+                                <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+                                </svg>                            
+                                </div>
+                                    <span class="text-sm font-bold dark:text-white">فيسبوك</span>
+                                </a>
+                                 <!-- whatsapp -->
+                                 <a class="flex flex-col items-center justify-center gap-3 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all group" 
+                                href="https://www.facebook.com/profile.php?id=61587345907830&mibextid=wwXIfr&rdid=NUvI6jTVMn6xE40G&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DbZuCyP3G%2F%3Fmibextid%3DwwXIfr#" target="_blank">
+                                    <div class="text-[#1877F2] transform group-hover:scale-110 transition-transform"  >
+                                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+                                    </div>
+                                    <span class="text-sm font-bold dark:text-white">فيسبوك</span>
+                                </a>
+                                <!-- Instagram -->
+                                <a class="flex flex-col items-center justify-center gap-3 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-pink-50 dark:hover:bg-pink-900/20 transition-all group" 
+                                href="https://www.instagram.com/kayankservices?igsh=MWt4cG51aGQ1NnE1YQ%3D%3D&utm_source=qr" target="_blank">
+                                    <div class="text-[#E4405F] transform group-hover:scale-110 transition-transform">
+                                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.245 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.063 1.366-.333 2.633-1.308 3.608-.975.975-2.242 1.245-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.063-2.633-.333-3.608-1.308-.975-.975-1.245-2.242-1.308-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.332-2.633 1.308-3.608.975-.975 2.242-1.245 3.608-1.308 1.266-.058 1.646-.07 4.85-.07zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"></path></svg>
+                                    </div>
+                                    <span class="text-sm font-bold dark:text-white">انستجرام</span>
+                                </a>
+                                <!-- TikTok -->
+                                <a class="flex flex-col items-center justify-center gap-3 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all group" 
+                                href="https://www.tiktok.com/@kayankservices?_r=1&_t=ZS-93eT0xqeatE" target="_blank">
+                                    <div class="text-black dark:text-white transform group-hover:scale-110 transition-transform">
+                                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.03 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.9-.32-1.98-.23-2.81.36-.54.38-.89.98-1.03 1.64-.17.47-.12.99.06 1.45.35 1.11 1.58 1.82 2.7 1.55.88-.13 1.63-.84 1.85-1.72.1-.81.04-1.63.04-2.44V.02z"></path></svg>
+                                    </div>
+                                    <span class="text-sm font-bold dark:text-white">تيك توك</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+     
+    </main>
+
+        <!-- JavaScript for Service Navigation -->
+<script src="./Js/main.js"></script>
+</body></html>
+
+
+
+ 
